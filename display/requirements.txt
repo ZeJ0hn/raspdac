@@ -1,0 +1,9 @@
+luma.core<=1.13.0
+luma.oled<=3.4.0
+moment
+python-mpd2
+redis
+pyOWM
+socketIO-client
+pytz
+RPi.GPIO

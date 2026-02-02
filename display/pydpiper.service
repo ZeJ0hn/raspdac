@@ -1,0 +1,20 @@
+[Unit]
+Description=pydpiper
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/docker run \
+  --network=host \
+  --privileged \
+  -v /var/log:/var/log:rw \
+  -e PYTHONUNBUFFERED=1 \
+  --name pydpiper \
+  pydpiper python -m pydpiper.main
+ExecStop=/usr/bin/docker stop pydpiper
+ExecStopPost=/usr/bin/docker rm pydpiper
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

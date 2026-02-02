@@ -1,0 +1,12 @@
+[Unit]
+Description=Audiophonics SPC - MoOde GPIO init + button monitor
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/bin/spc_moode.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

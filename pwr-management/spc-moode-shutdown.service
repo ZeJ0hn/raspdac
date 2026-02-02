@@ -1,0 +1,13 @@
+[Unit]
+Description=Audiophonics SPC - shutdown hook
+DefaultDependencies=no
+Before=shutdown.target poweroff.target halt.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/bin/spc_moode.py shutdown
+TimeoutStartSec=15
+
+[Install]
+WantedBy=shutdown.target
